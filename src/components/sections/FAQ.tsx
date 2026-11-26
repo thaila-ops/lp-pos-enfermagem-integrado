@@ -196,26 +196,22 @@ function FAQ() {
             Ainda tem dúvidas sobre a especialização?
           </p>
 
-          <a
-            href={`https://wa.me/554435182501?text=${encodeURIComponent(
-              'Olá! Gostaria de saber mais sobre a Pós-graduação em Enfermagem em Urgência e Emergência.'
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              inline-flex items-center justify-center
-              shimmer-button button-interactive
-              bg-integrado-primary
-              text-white font-bold
-              px-6 py-3 rounded-lg
-              hover:bg-integrado-vibrant
-              transition-all duration-300
-              shadow-md hover:shadow-lg
-            "
-          >
-            Fale com nossa equipe
-          </a>
-
+             <a
+      href="https://wa.me/554431237204?text=Olá! Gostaria de saber mais sobre a Pós-graduação em Enfermagem em Urgência e Emergência."
+      target="_blank"
+      rel="noopener noreferrer"
+      className="
+        shimmer-button button-interactive
+        inline-flex items-center justify-center
+        bg-integrado-deep text-white
+        font-bold px-6 py-4 rounded-lg
+        hover:opacity-90
+        transition-all duration-300
+        shadow-md hover:shadow-xl
+      "
+    >
+      Fale com nossa equipe
+</a>
         </div>
 
       </div>

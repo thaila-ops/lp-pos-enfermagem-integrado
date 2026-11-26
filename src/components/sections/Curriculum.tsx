@@ -149,7 +149,7 @@ function Curriculum() {
           </p>
 
           <a
-      href="https://wa.me/554435182501?text=Olá! Gostaria de saber mais sobre a Pós-graduação em Enfermagem em Urgência e Emergência."
+      href="https://wa.me/554431237204?text=Olá! Gostaria de saber mais sobre a Pós-graduação em Enfermagem em Urgência e Emergência."
       target="_blank"
       rel="noopener noreferrer"
       className="

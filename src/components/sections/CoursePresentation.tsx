@@ -32,7 +32,7 @@ const pillars = [
   },
 ];
 
-function CoursePresentation() {
+function CoursePresentation({ onOpenInscricao }: { onOpenInscricao: () => void }) {
   return (
     <section id="curso" className="w-full py-20 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 space-y-16">
@@ -99,6 +99,10 @@ function CoursePresentation() {
 
               <a
                 href="#inscricao"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onOpenInscricao();
+                }}
                 className="
                   button-interactive
                   inline-flex items-center justify-center

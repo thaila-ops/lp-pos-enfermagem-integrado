@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 
-function LeadForm() {
+function LeadForm({ id = 'inscricao' }: { id?: string }) {
   const [form, setForm] = useState({
     nome: '',
     email: '',
@@ -94,7 +94,7 @@ function LeadForm() {
 
   return (
     <div
-      id="inscricao"
+      id={id}
       className="bg-white text-integrado-dark rounded-2xl shadow-2xl border border-integrado-lilac-light/60 p-6 lg:p-8"
     >
       <div className="space-y-3 mb-7">

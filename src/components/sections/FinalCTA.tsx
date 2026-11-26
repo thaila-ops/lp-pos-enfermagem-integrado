@@ -1,5 +1,5 @@
 
-function FinalCTA() {
+function FinalCTA({ onOpenInscricao }: { onOpenInscricao: () => void }) {
   return (
     <section className="ambient-pulse relative overflow-hidden bg-integrado-deep text-white py-20 lg:py-28">
 
@@ -28,6 +28,10 @@ function FinalCTA() {
 
           <a
             href="#inscricao"
+            onClick={(event) => {
+              event.preventDefault();
+              onOpenInscricao();
+            }}
             className="shimmer-button w-full sm:w-auto inline-flex items-center justify-center bg-integrado-lilac-light text-integrado-deep font-bold px-8 py-4 rounded-lg hover:opacity-90 transition"
           >
             Quero saber mais sobre o curso

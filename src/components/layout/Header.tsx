@@ -11,7 +11,7 @@ const navigation = [
     { label: 'FAQ', href: '#faq' },
 ];
 
-function Header() {
+function Header({ onOpenInscricao }: { onOpenInscricao: () => void }) {
     const [menuOpen, setMenuOpen] = useState(false);
 
     return (
@@ -40,6 +40,10 @@ function Header() {
 
                 <a
                     href="#inscricao"
+                    onClick={(event) => {
+                        event.preventDefault();
+                        onOpenInscricao();
+                    }}
                     className="hidden md:inline-flex bg-integrado-primary text-white px-5 py-3 rounded-lg text-sm font-semibold hover:bg-integrado-vibrant transition-colors"
                 >
                     Inscreva-se
@@ -77,7 +81,11 @@ function Header() {
 
                     <a
                         href="#inscricao"
-                        onClick={() => setMenuOpen(false)}
+                        onClick={(event) => {
+                            event.preventDefault();
+                            setMenuOpen(false);
+                            onOpenInscricao();
+                        }}
                         className="mt-3 bg-integrado-primary text-white text-center px-5 py-4 rounded-lg font-semibold hover:bg-integrado-vibrant transition-colors"
                     >
                         Inscreva-se

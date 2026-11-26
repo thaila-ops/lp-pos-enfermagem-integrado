@@ -1,5 +1,5 @@
 
-import Profhoney from '../../assets/Prof.honey.png';
+import Profhoney from '../../assets/Prof.honey.jpeg';
 
 function TargetAudience() {
   return (

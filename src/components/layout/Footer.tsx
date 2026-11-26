@@ -1,6 +1,6 @@
 import logoIntegrado from '../../assets/PosIntegrado.png';
 
-const Footer = () => {
+const Footer = ({ onOpenInscricao }: { onOpenInscricao: () => void }) => {
     return (
         <footer className="bg-integrado-deep text-white">
             <div className="max-w-7xl mx-auto px-6 py-12">
@@ -59,7 +59,14 @@ const Footer = () => {
                                 Perguntas frequentes
                             </a>
 
-                            <a href="#inscricao" className="hover:text-white transition-colors">
+                            <a
+                                href="#inscricao"
+                                onClick={(event) => {
+                                    event.preventDefault();
+                                    onOpenInscricao();
+                                }}
+                                className="hover:text-white transition-colors"
+                            >
                                 Quero saber mais
                             </a>
                         </nav>
