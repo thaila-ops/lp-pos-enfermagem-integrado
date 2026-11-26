@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Pós-Graduação em Estética | Centro Universitário Integrado</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>
+@layer base{
+  html,body{margin:0;padding:0;}
+  body{overscroll-behavior:none;}
+  main>:first-child{margin-top:0!important;}
+  main>:last-child{margin-bottom:0!important;}
+}
+::-webkit-scrollbar{display:none;}
+
+/* Shimmer scanline effect for high-priority CTA buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: rotate(25deg);
+  animation: shimmerSweep 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+@keyframes shimmerSweep {
+  0%, 30% { transform: translateX(0) rotate(25deg); }
+  65%, 100% { transform: translateX(450%) rotate(25deg); }
+}
+
+/* Ambient Pulse for Atmospheric Glow Orbs */
+@keyframes ambientPulse {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(1.15) translate(12px, -8px);
+    opacity: 0.42;
+  }
+}
+@keyframes ambientPulseAlt {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.22;
+  }
+  50% {
+    transform: scale(1.22) translate(-15px, 10px);
+    opacity: 0.36;
+  }
+}
+.animate-orb-1 {
+  animation: ambientPulse 8s ease-in-out infinite;
+}
+.animate-orb-2 {
+  animation: ambientPulseAlt 10s ease-in-out infinite alternate;
+}
+
+/* Scroll reveal initial states */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn-shimmer::after {
+    animation: none !important;
+    display: none !important;
+  }
+  .animate-orb-1, .animate-orb-2 {
+    animation: none !important;
+  }
+}
+</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error-container": "#ffdad6", "surface-dim": "#dcd9d9", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", "inverse-surface": "#313030", "secondary-fixed-dim": "#d6baff", "on-primary": "#ffffff", "surface-tint": "#7543b9", "tertiary-container": "#47009e", "on-error": "#ffffff", "on-primary-container": "#b988ff", "surface-container-highest": "#e5e2e1", "on-tertiary-fixed": "#250059", "surface-container": "#f0edec", "secondary-fixed": "#ecdcff", "surface": "#fcf9f8", "tertiary-fixed": "#ebddff", "on-surface-variant": "#4b4452", "on-error-container": "#93000a", "surface-bright": "#fcf9f8", "surface-container-high": "#eae7e7", "primary-fixed": "#eddcff", "on-secondary-fixed-variant": "#5d1ab0", "inverse-primary": "#d7baff", "secondary": "#7438c7", "primary-fixed-dim": "#d7baff", "on-primary-fixed-variant": "#5c27a0", "on-tertiary-fixed-variant": "#5820b0", "on-background": "#1c1b1b", "outline": "#7c7483", "inverse-on-surface": "#f3f0ef", "on-primary-fixed": "#290055", "on-secondary-container": "#fffbff", "tertiary": "#2d0069", "surface-container-lowest": "#ffffff", "primary": "#300064", "primary-container": "#4b0e8f", "on-surface": "#1c1b1b", "on-tertiary-container": "#b28bff", "background": "#fcf9f8", "error": "#ba1a1a", "on-secondary-fixed": "#280056", "tertiary-fixed-dim": "#d3bbff", "secondary-container": "#8d54e2", "surface-container-low": "#f6f3f2", "outline-variant": "#cdc3d4", "surface-variant": "#e5e2e1" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-mobile": "1rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter": "1.5rem", "margin": "3rem", "space-xl": "2.5rem", "space-md": "1rem", "space-lg": "1.5rem", "margin-mobile": "1.25rem" }, "fontFamily": { "headline-lg-mobile": [ "Plus Jakarta Sans" ], "title-md": [ "Plus Jakarta Sans" ], "body-md": [ "Plus Jakarta Sans" ], "display-hero-mobile": [ "Plus Jakarta Sans" ], "label-sm": [ "Plus Jakarta Sans" ], "body-sm": [ "Plus Jakarta Sans" ], "body-lg": [ "Plus Jakarta Sans" ], "headline-md": [ "Plus Jakarta Sans" ], "display-hero": [ "Plus Jakarta Sans" ], "headline-lg": [ "Plus Jakarta Sans" ], "label-md": [ "Plus Jakarta Sans" ], "headline-sm": [ "Plus Jakarta Sans" ] }, "fontSize": { "headline-lg-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" } ], "title-md": [ "18px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" } ], "body-md": [ "15px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" } ], "display-hero-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "800" } ], "label-sm": [ "11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "700" } ], "body-sm": [ "13px", { "lineHeight": "20px", "letterSpacing": "0.005em", "fontWeight": "400" } ], "body-lg": [ "18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-md": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" } ], "display-hero": [ "56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" } ], "headline-lg": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "label-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" } ], "headline-sm": [ "22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4"><div class="flex items-center gap-4 shrink-0"><a class="flex items-center gap-3 transition-transform duration-200 hover:scale-[1.02]" data-path="landing-pos-graduacao-estetica" href="#"><img alt="Integrado Pós-Graduação Logo" class="h-9 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4cGvdoMb66qhrXrZ7pYc-LTsezjHoj387IHPyZTMrgO1lF8YZxW3ZL_5R2Ufjg2fpp-8_ku9UA_r6qArSqNm59ZKjPZZiEJb8QK5Z0ip4OE1mdll9x8uArLefVzrPrXA4vE2LsuNKqUFAZAEnhG3z_WEYCphxkFZr36vUr0Udqtg6INz-I0wRhm6LDrkMCmFmYudrklhVc8010bwZia6ZbO0Zg8bQt22Ssw2FOOjq"/><div class="flex flex-col"><span class="font-label-md text-label-md text-primary font-bold tracking-tight leading-tight">INTEGRADO</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Pós-Graduação</span></div></a><div class="hidden xl:flex items-center gap-2 bg-primary py-1 px-3 rounded-full shadow-sm ml-2 ring-1 ring-secondary/30"><span class="w-2 h-2 rounded-full bg-secondary-fixed-dim animate-pulse"></span><span class="font-label-sm text-label-sm text-on-primary uppercase font-bold tracking-wider">Nota Máxima e-MEC 5</span></div></div><nav class="hidden lg:flex items-center gap-1 xl:gap-2" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg px-3 py-1.5"><a class="px-3 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-secondary-fixed/30 rounded-lg transition-all duration-200" data-path="o-curso" href="#">O Curso</a><a class="px-3 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-secondary-fixed/30 rounded-lg transition-all duration-200" data-path="diferenciais" href="#">Diferenciais</a><a class="px-3 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-secondary-fixed/30 rounded-lg transition-all duration-200" data-path="competencias" href="#">Competências</a><a class="px-3 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-secondary-fixed/30 rounded-lg transition-all duration-200" data-path="matriz-curricular" href="#">Matriz Curricular</a><a class="px-3 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-secondary-fixed/30 rounded-lg transition-all duration-200" data-path="corpo-docente" href="#">Corpo Docente</a><a class="px-3 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-secondary-fixed/30 rounded-lg transition-all duration-200" data-path="faq" href="#">FAQ</a></nav><div class="flex items-center gap-3 shrink-0"><a class="inline-flex items-center justify-center bg-primary-container text-on-primary hover:bg-secondary active:bg-primary font-label-md text-label-md px-5 py-2.5 rounded-lg shadow-sm hover:shadow-[0_0_20px_rgba(117,67,185,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-secondary-fixed" data-path="inscricao-pos-estetica" href="#"><span>Inscreva-se Agora</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 ring-1 ring-secondary/40 shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full font-body-md text-on-surface antialiased">
+<!-- ==========================================
+       HERO PRINCIPAL
+       ========================================== -->
+<section class="relative w-full -mt-20 pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-primary text-on-primary">
+<!-- Imagem de Fundo com Blend e Scrim Fotográfico Refinado -->
+<div class="absolute inset-0 z-0 bg-cover bg-center mix-blend-luminosity opacity-25 scale-105 transition-transform duration-1000 ease-out" data-alt="Modern clinical aesthetics treatment suite featuring high-tech laser devices, ergonomic treatment bed, warm recessed ambient ceiling lighting, and turquoise cyan accent LED strips illuminating polished marble finishes." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXQbriuBxk3dd5E285RqLutJV8kWK1DvkNwrOYIahmKDu5uqREoQ7IfGCjw3xvKCaITLirZPUP1YwdPKCEi5mGk-XABZdczvKW6Pej2Z2wvTuYkVdIZYAwxZwtwR0U7hBvbVbyd8M2ptcDMb8xO3OOuaoLgcvCXk0eF8NpG262bpZ-DWhHeVUwtUK2A0eUlh1x29J2lh__nd-bwiGR-Vw7FeZcCbssksvb6usjPKy3');">
+</div>
+<!-- Gradiente escuro em Roxo Profundo (#220A44 / primary) com iluminação difusa -->
+<div class="absolute inset-0 z-0 bg-gradient-to-r from-primary via-primary/95 to-primary/80 backdrop-blur-[2px]"></div>
+<!-- Círculos de luz ambiente decorativos (subtle tonal aura com pulso dinâmico) -->
+<div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-secondary-container/25 blur-3xl pointer-events-none animate-orb-1"></div>
+<div class="absolute top-1/4 right-10 w-96 h-96 rounded-full bg-secondary/20 blur-[100px] pointer-events-none animate-orb-2"></div>
+<div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-primary-container/40 blur-3xl pointer-events-none animate-orb-1"></div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Coluna Esquerda: Conteúdo & Credenciamento -->
+<div class="lg:col-span-7 space-y-6 scroll-reveal">
+<!-- Badge Credenciamento MEC -->
+<div class="inline-flex items-center gap-2.5 bg-tertiary/90 px-4 py-2 rounded-full shadow-lg ring-1 ring-secondary/30 backdrop-blur-md">
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container animate-ping"></span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-secondary-fixed">
+              MEC NOTA MÁXIMA 5 • PÓS-GRADUAÇÃO LATO SENSU
+            </span>
+</div>
+<!-- Título Principal com Destaque Lilás -->
+<h1 class="font-display-hero text-headline-lg lg:text-display-hero font-extrabold tracking-tight text-on-primary leading-tight">
+            Pós-Graduação em <span class="text-on-tertiary-container drop-shadow-sm">Procedimentos Estéticos Avançados</span> e Cosmetologia Clínica
+          </h1>
+<!-- Subtítulo Enxuto & Autoritativo -->
+<p class="font-body-lg text-body-lg text-primary-fixed-dim max-w-2xl leading-relaxed">
+            Domine com maestria as técnicas injetáveis, tecnologias a laser de última geração e alta gestão clínica com 85% de imersão prática com pacientes reais e a chancela de excelência e-MEC Nota 5.
+          </p>
+<!-- Badges de Valor Estruturados -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+<div class="flex items-center gap-2.5 bg-primary-container/40 backdrop-blur-md px-3.5 py-3 rounded-xl shadow-sm border border-secondary/20 hover:border-secondary/50 hover:bg-primary-container/60 hover:-translate-y-0.5 transition-all duration-200">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl shrink-0" style="font-variation-settings: 'FILL' 1;">personal_injury</span>
+<span class="font-label-md text-label-md text-on-primary font-semibold leading-tight">Prática Clínica com Pacientes Reais</span>
+</div>
+<div class="flex items-center gap-2.5 bg-primary-container/40 backdrop-blur-md px-3.5 py-3 rounded-xl shadow-sm border border-secondary/20 hover:border-secondary/50 hover:bg-primary-container/60 hover:-translate-y-0.5 transition-all duration-200">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl shrink-0" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-label-md text-label-md text-on-primary font-semibold leading-tight">Corpo Docente Doutores &amp; Mestres</span>
+</div>
+<div class="flex items-center gap-2.5 bg-primary-container/40 backdrop-blur-md px-3.5 py-3 rounded-xl shadow-sm border border-secondary/20 hover:border-secondary/50 hover:bg-primary-container/60 hover:-translate-y-0.5 transition-all duration-200">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl shrink-0" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<span class="font-label-md text-label-md text-on-primary font-semibold leading-tight">Mentoria de Gestão e Carreira</span>
+</div>
+</div>
+<!-- Informações de Apoio Imediato -->
+<div class="flex flex-wrap items-center gap-6 pt-4 text-primary-fixed-dim">
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-lg transition-transform group-hover:scale-110">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-primary">Habilitação nos Conselhos Regionais</span>
+</div>
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-lg transition-transform group-hover:scale-110">event_available</span>
+<span class="font-body-sm text-body-sm text-on-primary">Módulos Mensais Concentrados</span>
+</div>
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-lg transition-transform group-hover:scale-110">workspace_premium</span>
+<span class="font-body-sm text-body-sm text-on-primary">Diploma Oficial Lato Sensu</span>
+</div>
+</div>
+</div>
+<!-- Coluna Direita: LeadForm de Alta Conversão -->
+<div class="lg:col-span-5 scroll-reveal">
+<div class="bg-surface-container-lowest text-on-surface rounded-2xl p-6 lg:p-8 shadow-2xl relative border border-secondary/15 hover:border-secondary/30 transition-all duration-300">
+<div class="space-y-1 mb-6">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold block">Inscrições Abertas</span>
+<h2 class="font-headline-sm text-headline-sm text-primary font-bold">Garanta sua Vaga com Condição Especial</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Preencha o formulário para atendimento prioritário e simulação de bolsa.</p>
+</div>
+<form class="space-y-4" id="leadCaptureForm" onsubmit="event.preventDefault(); handleLeadSubmit();">
+<!-- Nome Completo -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1 font-semibold" for="name">Nome Completo</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3.5 text-outline text-lg pointer-events-none">person</span>
+<input class="w-full h-12 pl-10 pr-4 bg-surface-container-low rounded-lg text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/40 focus:shadow-md transition-all outline-none" id="name" placeholder="Dra. Mariana Albuquerque" required="" type="text"/>
+</div>
+</div>
+<!-- E-mail Profissional -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1 font-semibold" for="email">E-mail Profissional</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3.5 text-outline text-lg pointer-events-none">mail</span>
+<input class="w-full h-12 pl-10 pr-4 bg-surface-container-low rounded-lg text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/40 focus:shadow-md transition-all outline-none" id="email" placeholder="dra.mariana@clinica.com.br" required="" type="email"/>
+</div>
+</div>
+<!-- WhatsApp com Máscara Dinâmica -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1 font-semibold" for="whatsapp">WhatsApp / Telefone</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3.5 text-outline text-lg pointer-events-none">chat</span>
+<input class="w-full h-12 pl-10 pr-4 bg-surface-container-low rounded-lg text-body-md text-on-surface placeholder:text-outline focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/40 focus:shadow-md transition-all outline-none" id="whatsapp" maxlength="15" oninput="maskPhone(this)" placeholder="(11) 98765-4321" required="" type="tel"/>
+</div>
+</div>
+<!-- Graduação de Origem -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1 font-semibold" for="graduacao">Graduação de Origem</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3.5 text-outline text-lg pointer-events-none">medical_services</span>
+<select class="w-full h-12 pl-10 pr-8 bg-surface-container-low rounded-lg text-body-md text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/40 focus:shadow-md transition-all outline-none appearance-none cursor-pointer" id="graduacao" required="">
+<option disabled="" selected="" value="">Selecione sua formação acadêmica</option>
+<option value="biomedicina">Biomedicina</option>
+<option value="farmacia">Farmácia</option>
+<option value="enfermagem">Enfermagem</option>
+<option value="odontologia">Odontologia</option>
+<option value="fisioterapia">Fisioterapia Dermato-Funcional</option>
+<option value="medicina">Medicina</option>
+<option value="outro">Outra Graduação na Saúde</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-outline text-lg pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Termos LGPD -->
+<div class="flex items-start gap-2.5 pt-1">
+<input class="mt-1 w-4 h-4 rounded text-primary-container focus:ring-secondary-container cursor-pointer shrink-0" id="lgpd" required="" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface-variant cursor-pointer leading-tight" for="lgpd">
+                  Concordo em receber informações sobre o curso e condições acadêmicas exclusivas do Grupo Integrado.
+                </label>
+</div>
+<!-- Botão de Ação com Shimmer Scanline Refinado -->
+<button class="btn-shimmer w-full h-12 bg-primary-container text-on-primary hover:bg-secondary active:bg-primary font-label-md text-label-md uppercase tracking-wider font-bold rounded-lg shadow-md hover:shadow-[0_0_24px_rgba(117,67,185,0.45)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer" type="submit">
+<span>Quero Minha Bolsa Exclusiva</span>
+<span class="material-symbols-outlined text-lg transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
+</button>
+<div class="hidden p-3 rounded-lg bg-surface-container text-primary font-body-sm text-center font-medium" id="formSuccess">
+                Inscrição recebida! Um consultor acadêmico entrará em contato em minutos via WhatsApp.
+              </div>
+<!-- Nota de Escassez -->
+<div class="flex items-center justify-center gap-1.5 pt-1 text-on-surface-variant font-body-sm text-body-sm text-center">
+<span class="material-symbols-outlined text-error text-base">alarm</span>
+<span>Vagas limitadas por turma para garantir atendimento prático individualizado.</span>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       APRESENTAÇÃO DO CURSO & NÚMEROS DE IMPACTO
+       ========================================== -->
+<section class="w-full py-20 bg-surface-container-lowest" id="o-curso">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-16">
+<!-- Grid de Destaques em Números com Microinteração Luminosa Brand -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6 scroll-reveal">
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-sm text-center space-y-2 border border-transparent hover:border-secondary/40 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(116,56,199,0.14)] transition-all duration-300">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Credenciamento e-MEC</span>
+<div class="font-display-hero text-headline-lg lg:text-display-hero text-primary font-extrabold flex items-center justify-center gap-1">
+<span>5.0</span>
+<span class="material-symbols-outlined text-secondary text-3xl transition-transform hover:scale-125 duration-200" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conceito Institucional Máximo concedido pelo Ministério da Educação</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-sm text-center space-y-2 border border-transparent hover:border-secondary/40 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(116,56,199,0.14)] transition-all duration-300">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Carga Horária</span>
+<div class="font-display-hero text-headline-lg lg:text-display-hero text-primary font-extrabold">
+            360h
+          </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Matriz abrangente com foco em procedimentos minimamente invasivos</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-sm text-center space-y-2 border border-transparent hover:border-secondary/40 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(116,56,199,0.14)] transition-all duration-300">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Imersão Real</span>
+<div class="font-display-hero text-headline-lg lg:text-display-hero text-primary font-extrabold">
+            85%
+          </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prática clínica laboratorial e ambulatorial assistida por preceptores</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-sm text-center space-y-2 border border-transparent hover:border-secondary/40 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(116,56,199,0.14)] transition-all duration-300">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Comunidade Alumni</span>
+<div class="font-display-hero text-headline-lg lg:text-display-hero text-primary font-extrabold">
+            +15k
+          </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Profissionais formados transformando o mercado de estética e saúde</p>
+</div>
+</div>
+<!-- Detalhamento Editorial e Clínico -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6 space-y-6 scroll-reveal">
+<div class="inline-flex items-center gap-2 bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm font-bold uppercase tracking-wider">
+            Excelência Científica &amp; Prática
+          </div>
+<h2 class="font-headline-lg text-headline-md lg:text-headline-lg text-primary font-bold tracking-tight">
+            A formação definitiva para você atuar com total segurança, rigor clínico e faturamento de alto padrão.
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            A Pós-Graduação em Procedimentos Estéticos Avançados e Cosmetologia Clínica do Centro Universitário Integrado foi estruturada por especialistas renomados para responder às exigências mais contemporâneas dos conselhos profissionais de saúde.
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Aqui você não aprende apenas teoria em bonecos. Você vive a rotina de um ambulatório de ponta com pacientes modelos reais, dominando desde o planejamento facial tridimensional e escolha de agulhas e cânulas até o diagnóstico rápido e condutas de manejo de intercorrências com respaldo farmacológico e suporte multiprofissional.
+          </p>
+<div class="pt-2 flex flex-col sm:flex-row gap-4">
+<a class="inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary hover:bg-secondary font-label-md text-label-md px-6 py-3 rounded-lg shadow-sm hover:shadow-[0_0_20px_rgba(117,67,185,0.35)] hover:-translate-y-0.5 transition-all duration-200" href="#matriz-curricular">
+<span>Explorar Matriz Curricular</span>
+<span class="material-symbols-outlined text-lg">keyboard_arrow_down</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 bg-surface-container-high text-primary hover:bg-secondary-fixed font-label-md text-label-md px-6 py-3 rounded-lg hover:-translate-y-0.5 transition-all duration-200" href="#leadCaptureForm">
+<span class="material-symbols-outlined text-lg">school</span>
+<span>Solicitar Ementa Detalhada</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-6 relative scroll-reveal">
+<div class="rounded-3xl overflow-hidden shadow-2xl relative bg-primary aspect-[4/3] group border border-secondary/20">
+<img class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="Doctor aesthetic injector performing detailed facial marking and precise cosmetic treatment on female model patient inside ultra-modern clinic with ambient purple glow and sterile surgical lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJX7dKqQ8Hi7CENMfj0glYmjrcj8eV-XP1qW27c2nhgwHnr2BYyeu8RMA5gv-0ZduWRaoXhY_33FMD0my8z1W75KcJtQLjI2XsYKaIap-awWA14HjcDWNCBE63KbvLEZI8XwO_GaIyEvK2wFDOVPW7bGXf0f6fph60jkmiymgyqGNC19UnGPEQCPzgD8cClvcOSuUQvpq9lqUHKF4hwcFjB6n94HIMS36IG4yTpirS"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-surface-container-lowest/90 backdrop-blur-md shadow-lg flex items-center justify-between border border-secondary/20 transition-all duration-300 group-hover:bg-surface-container-lowest">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-3xl">verified</span>
+<div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Segurança e Biossegurança Total</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Práticas supervisionadas conforme normas da ANVISA e RDC vigentes.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       DIFERENCIAIS EXCLUSIVOS
+       ========================================== -->
+<section class="w-full py-20 bg-primary text-on-primary relative overflow-hidden" id="diferenciais">
+<!-- Luzes ambientes pulsantes de fundo -->
+<div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none animate-orb-1"></div>
+<div class="absolute bottom-10 left-10 w-80 h-80 rounded-full bg-secondary/15 blur-3xl pointer-events-none animate-orb-2"></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12 relative z-10">
+<div class="text-center max-w-3xl mx-auto space-y-4 scroll-reveal">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-fixed font-bold">Por que o Integrado?</span>
+<h2 class="font-headline-lg text-headline-md lg:text-headline-lg font-bold text-on-primary">
+          Diferenciais que colocam a sua carreira na vanguarda da estética
+        </h2>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim">
+          Conheça os pilares que tornam nossa especialização a escolha de biomédicos, farmacêuticos, enfermeiros e dentistas em todo o Brasil.
+        </p>
+</div>
+<!-- Grid Bento de Diferenciais com Glassmorphism Iluminado -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="group bg-primary-container/30 backdrop-blur-md p-8 rounded-2xl shadow-md border border-secondary/20 hover:border-secondary-fixed/50 hover:bg-primary-container/50 hover:shadow-[0_8px_30px_rgba(141,84,226,0.25)] hover:-translate-y-1 transition-all duration-300 space-y-4 flex flex-col justify-between scroll-reveal">
+<div class="space-y-4">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/40 flex items-center justify-center text-on-tertiary-container shadow-sm border border-secondary/30 transition-transform duration-300 group-hover:scale-110">
+<span class="material-symbols-outlined text-3xl">groups_3</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-primary font-bold">Prática Clínica com Pacientes Reais</h3>
+<p class="font-body-md text-body-md text-primary-fixed-dim leading-relaxed">
+              Atendimento prático individualizado no ambulatório-escola. Você aplica as técnicas injetáveis e de rejuvenescimento facial e corporal com mentoria passo a passo de especialistas.
+            </p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-on-tertiary-container font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span>Casos reais a cada módulo</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-primary-container/30 backdrop-blur-md p-8 rounded-2xl shadow-md border border-secondary/20 hover:border-secondary-fixed/50 hover:bg-primary-container/50 hover:shadow-[0_8px_30px_rgba(141,84,226,0.25)] hover:-translate-y-1 transition-all duration-300 space-y-4 flex flex-col justify-between scroll-reveal">
+<div class="space-y-4">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/40 flex items-center justify-center text-on-tertiary-container shadow-sm border border-secondary/30 transition-transform duration-300 group-hover:scale-110">
+<span class="material-symbols-outlined text-3xl">fluorescent</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-primary font-bold">Equipamentos &amp; Tecnologias de Ponta</h3>
+<p class="font-body-md text-body-md text-primary-fixed-dim leading-relaxed">
+              Treinamento prático nos equipamentos mais requisitados pelas clínicas de luxo: Ultrassom Microfocado (HIFU), Lasers Ablativos, Endolaser e Luz Intensa Pulsada de alta potência.
+            </p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-on-tertiary-container font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span>Aparelhos modernos e certificados</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-primary-container/30 backdrop-blur-md p-8 rounded-2xl shadow-md border border-secondary/20 hover:border-secondary-fixed/50 hover:bg-primary-container/50 hover:shadow-[0_8px_30px_rgba(141,84,226,0.25)] hover:-translate-y-1 transition-all duration-300 space-y-4 flex flex-col justify-between scroll-reveal">
+<div class="space-y-4">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/40 flex items-center justify-center text-on-tertiary-container shadow-sm border border-secondary/30 transition-transform duration-300 group-hover:scale-110">
+<span class="material-symbols-outlined text-3xl">vaccines</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-primary font-bold">Harmonização Facial &amp; Injetáveis Seguros</h3>
+<p class="font-body-md text-body-md text-primary-fixed-dim leading-relaxed">
+              Mapeamento anatômico estruturado, pontos de perigo vasculonervosos, plano e ângulo de injeção milimétricos com toxina botulínica, ácido hialurônico e bioestimuladores de última geração.
+            </p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-on-tertiary-container font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span>Algoritmos de segurança clínica</span>
+</div>
+</div>
+<!-- Card 4 (Span 2 no Desktop ou card largo) -->
+<div class="group bg-primary-container/30 backdrop-blur-md p-8 rounded-2xl shadow-md border border-secondary/20 hover:border-secondary-fixed/50 hover:bg-primary-container/50 hover:shadow-[0_8px_30px_rgba(141,84,226,0.25)] hover:-translate-y-1 transition-all duration-300 space-y-4 flex flex-col justify-between md:col-span-2 lg:col-span-2 scroll-reveal">
+<div class="space-y-4">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/40 flex items-center justify-center text-on-tertiary-container shadow-sm border border-secondary/30 transition-transform duration-300 group-hover:scale-110">
+<span class="material-symbols-outlined text-3xl">store</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-primary font-bold">Gestão de Negócios, Precificação e Posicionamento Digital</h3>
+<p class="font-body-md text-body-md text-primary-fixed-dim leading-relaxed">
+              Não basta saber executar: é indispensável saber vender e gerir. Você aprenderá como abrir seu próprio consultório ou clínica estética, calcular margens de lucro sobre insumos, precificar procedimentos por rentabilidade/hora e atrair pacientes particulares qualificados através de estratégias éticas de marketing em saúde.
+            </p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-on-tertiary-container font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span>Módulo executivo com empresários do setor estético</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group bg-primary-container/30 backdrop-blur-md p-8 rounded-2xl shadow-md border border-secondary/20 hover:border-secondary-fixed/50 hover:bg-primary-container/50 hover:shadow-[0_8px_30px_rgba(141,84,226,0.25)] hover:-translate-y-1 transition-all duration-300 space-y-4 flex flex-col justify-between scroll-reveal">
+<div class="space-y-4">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/40 flex items-center justify-center text-on-tertiary-container shadow-sm border border-secondary/30 transition-transform duration-300 group-hover:scale-110">
+<span class="material-symbols-outlined text-3xl">verified</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-primary font-bold">Reconhecimento Imediato no Mercado</h3>
+<p class="font-body-md text-body-md text-primary-fixed-dim leading-relaxed">
+              Diploma chancelado por Centro Universitário credenciado com Nota 5 no MEC, válido para registro da especialidade em seus respectivos conselhos de classe profissionais em todo o território nacional.
+            </p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-on-tertiary-container font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span>100% alinhado às diretrizes do MEC e conselhos</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       COMPETÊNCIAS PROFISSIONAIS
+       ========================================== -->
+<section class="w-full py-20 bg-surface-container-low" id="competencias">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12">
+<div class="max-w-3xl space-y-4 scroll-reveal">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Habilidades Práticas</span>
+<h2 class="font-headline-lg text-headline-md lg:text-headline-lg text-primary font-bold">
+          Competências que você vai dominar durante a especialização
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Desenvolva a expertise técnica e científica necessária para planejar e executar os protocolos mais rentáveis e procurados na estética avançada.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Competência 1 -->
+<div class="group bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-transparent hover:border-secondary/30 hover:shadow-[0_12px_28px_rgba(116,56,199,0.12)] hover:-translate-y-1.5 transition-all duration-300 space-y-3 scroll-reveal">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">science</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Toxina Botulínica &amp; Ácido Hialurônico</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Mapeamento dinâmico do terço superior, médio e inferior da face. Preenchimento labial refinado (russian lips, contouring), olheiras, malar e mandíbula com cânula e agulha.
+          </p>
+</div>
+<!-- Competência 2 -->
+<div class="group bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-transparent hover:border-secondary/30 hover:shadow-[0_12px_28px_rgba(116,56,199,0.12)] hover:-translate-y-1.5 transition-all duration-300 space-y-3 scroll-reveal">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">auto_fix_high</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Bioestimuladores &amp; Fios de PDO</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Aplicação precisa de Hidroxiapatita de Cálcio (Radiesse/Diamond), Ácido Poli-L-Lático (Sculptra) e Fios de PDO lisos, espiculados e de tração para neocolagênese intensa.
+          </p>
+</div>
+<!-- Competência 3 -->
+<div class="group bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-transparent hover:border-secondary/30 hover:shadow-[0_12px_28px_rgba(116,56,199,0.12)] hover:-translate-y-1.5 transition-all duration-300 space-y-3 scroll-reveal">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">spa</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Harmonização Glútea &amp; Peelings Químicos</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Protocolos de volumização, remodelagem de contornos e melhora da celulite glútea, associados a peelings superficiais, médios e combinados para melasmas e cicatrizes.
+          </p>
+</div>
+<!-- Competência 4 -->
+<div class="group bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-transparent hover:border-secondary/30 hover:shadow-[0_12px_28px_rgba(116,56,199,0.12)] hover:-translate-y-1.5 transition-all duration-300 space-y-3 scroll-reveal">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">medication</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Prescrição Cosmeceutica &amp; Nutracêuticos</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Desenvolvimento de fórmulas magistrais personalizadas, ativos despigmentantes de ponta, antioxidantes orais e associações pré e pós-procedimentos injetáveis.
+          </p>
+</div>
+<!-- Competência 5 -->
+<div class="group bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-transparent hover:border-secondary/30 hover:shadow-[0_12px_28px_rgba(116,56,199,0.12)] hover:-translate-y-1.5 transition-all duration-300 space-y-3 scroll-reveal">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">health_and_safety</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Manejo Crítico de Intercorrências</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Condutas estritas para oclusão vascular precoce, uso imediato e dosimetria da Hialuronidase, prevenção de necroses, biofilmes bacterianos e resposta anafilática.
+          </p>
+</div>
+<!-- Competência 6 -->
+<div class="group bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-transparent hover:border-secondary/30 hover:shadow-[0_12px_28px_rgba(116,56,199,0.12)] hover:-translate-y-1.5 transition-all duration-300 space-y-3 scroll-reveal">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">device_thermostat</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary font-bold">Eletroterapia &amp; Fotobiomodulação</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Parametrização avançada de radiofrequência fracionada, jato de plasma, lasers de picosegundo, criolipólise de placas e microagulhamento robótico automatizado.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       MATRIZ CURRICULAR MODULAR
+       ========================================== -->
+<section class="w-full py-20 bg-surface-container-lowest" id="matriz-curricular">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 scroll-reveal">
+<div class="space-y-4 max-w-2xl">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Grade Programática</span>
+<h2 class="font-headline-lg text-headline-md lg:text-headline-lg text-primary font-bold">
+            Estrutura Curricular Estratégica e Completa
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Desenvolvida de forma progressiva para transformar você em um especialista seguro do diagnóstico ao pós-procedimento.
+          </p>
+</div>
+<a class="inline-flex items-center gap-2 bg-secondary-fixed text-on-secondary-fixed hover:bg-secondary-fixed-dim px-5 py-3 rounded-lg font-label-md text-label-md font-bold transition-all hover:shadow-md hover:-translate-y-0.5 shrink-0" href="#leadCaptureForm">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Baixar Grade Curricular em PDF</span>
+</a>
+</div>
+<!-- Lista de Módulos Estruturados -->
+<div class="space-y-4">
+<!-- Módulo 1 -->
+<div class="group bg-surface-container-low p-6 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 border border-transparent hover:border-secondary/20 transition-all duration-300 scroll-reveal">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<span class="font-display-hero text-headline-md text-secondary font-extrabold shrink-0 group-hover:scale-105 transition-transform duration-200">01</span>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Módulo Fundamental</span>
+<h3 class="font-title-md text-title-md text-primary font-bold">Fundamentos Anatômicos da Face, Farmacologia e Biossegurança</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Anatomia topográfica, compartimentos de gordura superficiais e profundos, toxicologia aplicada e protocolos sanitários segundo RDC.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start lg:self-center shrink-0">
+<span class="bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold">60h / Aula Teórica e Prática</span>
+</div>
+</div>
+</div>
+<!-- Módulo 2 -->
+<div class="group bg-surface-container-low p-6 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 border border-transparent hover:border-secondary/20 transition-all duration-300 scroll-reveal">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<span class="font-display-hero text-headline-md text-secondary font-extrabold shrink-0 group-hover:scale-105 transition-transform duration-200">02</span>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Módulo Clínico Central</span>
+<h3 class="font-title-md text-title-md text-primary font-bold">Procedimentos Injetáveis Faciais e Corporais Avançados</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Toxina botulínica do terço superior ao terço inferior, preenchedores com ácido hialurônico de diferentes reticulações, bioestimuladores e fios de sustentação.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start lg:self-center shrink-0">
+<span class="bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold">100h / Prática Ambulatorial Intensa</span>
+</div>
+</div>
+</div>
+<!-- Módulo 3 -->
+<div class="group bg-surface-container-low p-6 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 border border-transparent hover:border-secondary/20 transition-all duration-300 scroll-reveal">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<span class="font-display-hero text-headline-md text-secondary font-extrabold shrink-0 group-hover:scale-105 transition-transform duration-200">03</span>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Módulo Tecnológico</span>
+<h3 class="font-title-md text-title-md text-primary font-bold">Tecnologias Eletroterápicas, Lasers e Fototerapia Clínica</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Ultrassom microfocado, laser ablativo fracionado CO2, endolaser subdérmico, luz pulsada e lasers de picossegundos para remoção de pigmentos.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start lg:self-center shrink-0">
+<span class="bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold">70h / Treinamento em Aparelhos</span>
+</div>
+</div>
+</div>
+<!-- Módulo 4 -->
+<div class="group bg-surface-container-low p-6 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 border border-transparent hover:border-secondary/20 transition-all duration-300 scroll-reveal">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<span class="font-display-hero text-headline-md text-secondary font-extrabold shrink-0 group-hover:scale-105 transition-transform duration-200">04</span>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Módulo Magistral</span>
+<h3 class="font-title-md text-title-md text-primary font-bold">Cosmetologia Clínica Aplicada e Prescrição Magistral</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Avaliação biofísica da pele, formulações tópicas e orais individualizadas, peelings químicos combinados e home care sinérgico.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start lg:self-center shrink-0">
+<span class="bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold">60h / Formulação e Casos</span>
+</div>
+</div>
+</div>
+<!-- Módulo 5 -->
+<div class="group bg-surface-container-low p-6 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 border border-transparent hover:border-secondary/20 transition-all duration-300 scroll-reveal">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<span class="font-display-hero text-headline-md text-secondary font-extrabold shrink-0 group-hover:scale-105 transition-transform duration-200">05</span>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Módulo Executivo</span>
+<h3 class="font-title-md text-title-md text-primary font-bold">Gestão Estratégica de Clínicas, Vendas e Posicionamento Digital</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Constituição jurídica de clínicas, precificação de honorários, fidelização de pacientes de alto valor e branding ético nas redes sociais.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start lg:self-center shrink-0">
+<span class="bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold">70h / Plano de Negócios</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       PÚBLICO-ALVO
+       ========================================== -->
+<section class="w-full py-20 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12">
+<div class="text-center max-w-3xl mx-auto space-y-4 scroll-reveal">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Quem Pode Cursar</span>
+<h2 class="font-headline-lg text-headline-md lg:text-headline-lg text-primary font-bold">
+          Profissionais Graduados na Área da Saúde
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Curso estritamente formulado para atender às resoluções dos respectivos conselhos de classe profissionais para a devida titulação e habilitação técnica.
+        </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+<div class="group bg-surface-container-lowest p-5 rounded-xl shadow-sm text-center space-y-2 border border-transparent hover:border-secondary/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 scroll-reveal">
+<div class="w-12 h-12 mx-auto rounded-full bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">biotech</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary font-bold">Biomedicina</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">CFBM / CRBM</span>
+</div>
+<div class="group bg-surface-container-lowest p-5 rounded-xl shadow-sm text-center space-y-2 border border-transparent hover:border-secondary/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 scroll-reveal">
+<div class="w-12 h-12 mx-auto rounded-full bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">prescriptions</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary font-bold">Farmácia</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">CFF / CRF</span>
+</div>
+<div class="group bg-surface-container-lowest p-5 rounded-xl shadow-sm text-center space-y-2 border border-transparent hover:border-secondary/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 scroll-reveal">
+<div class="w-12 h-12 mx-auto rounded-full bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">healing</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary font-bold">Enfermagem</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">COFEN / COREN</span>
+</div>
+<div class="group bg-surface-container-lowest p-5 rounded-xl shadow-sm text-center space-y-2 border border-transparent hover:border-secondary/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 scroll-reveal">
+<div class="w-12 h-12 mx-auto rounded-full bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">dentistry</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary font-bold">Odontologia</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">CFO / CRO</span>
+</div>
+<div class="group bg-surface-container-lowest p-5 rounded-xl shadow-sm text-center space-y-2 border border-transparent hover:border-secondary/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 scroll-reveal">
+<div class="w-12 h-12 mx-auto rounded-full bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">accessibility_new</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary font-bold">Fisioterapia</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">COFFITO / CREFITO</span>
+</div>
+<div class="group bg-surface-container-lowest p-5 rounded-xl shadow-sm text-center space-y-2 border border-transparent hover:border-secondary/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 scroll-reveal">
+<div class="w-12 h-12 mx-auto rounded-full bg-secondary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined text-2xl">stethoscope</span>
+</div>
+<h4 class="font-label-md text-label-md text-primary font-bold">Medicina</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">CFM / CRM</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       CORPO DOCENTE
+       ========================================== -->
+<section class="w-full py-20 bg-surface-container-lowest" id="corpo-docente">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 scroll-reveal">
+<div class="space-y-4 max-w-2xl">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Quem Ensina</span>
+<h2 class="font-headline-lg text-headline-md lg:text-headline-lg text-primary font-bold">
+            Corpo Docente de Referência Nacional
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Aprenda diretamente com doutores, mestres e speakers com vasta bagagem clínica e presença ativa nos maiores congressos estéticos.
+          </p>
+</div>
+<div class="inline-flex items-center gap-2 bg-secondary-fixed px-3.5 py-2 rounded-lg text-primary font-label-md text-label-md font-bold self-start md:self-end">
+<span class="material-symbols-outlined text-lg">workspace_premium</span>
+<span>100% Mestres &amp; Doutores Atuantes</span>
+</div>
+</div>
+<!-- Grid de Professores com Efeito Zoom Suave & Realce de Borda -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Professor 1 -->
+<div class="group bg-surface-container-low rounded-2xl overflow-hidden shadow-sm hover:shadow-[0_12px_32px_rgba(116,56,199,0.16)] hover:-translate-y-1.5 border border-transparent hover:border-secondary/40 transition-all duration-300 flex flex-col scroll-reveal">
+<div class="h-64 overflow-hidden relative bg-primary">
+<img class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-alt="Portrait photo of Brazilian female doctor specialist in aesthetic injectable medicine in clinical white coat with elegant purple lanyard in sophisticated clinic environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXES5PjV1UmWXZaBvNRWIvKxKOmENzQUc7Cckh3vRhBNJfJAP8b4nLV6shVZaHN-20Z-IwVIVX6YLIMRHtlyf_2eZpS1FkRrbOKimCOBOgNOz4D5wuiQwx3zMyacEAj_pga9YcpLsmrdxoQ6Pquh1opIjGBcs9V_sgsucEarMZcmsjJuw7wptLRIoptkzE0NmSL6Ct6EGGaeuT05luRErsvTUPLWyT53Tpa97p4wXS"/>
+<span class="absolute bottom-3 left-3 bg-primary/90 text-on-primary text-xs px-2.5 py-1 rounded font-semibold backdrop-blur-sm border border-secondary/30">Doutora em Ciências</span>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+<div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Dra. Camila Vasconcellos</h4>
+<p class="font-body-sm text-body-sm text-secondary font-medium">Harmonização Facial &amp; Injetáveis</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Mais de 12 anos de experiência em anatomia facial e manejo de intercorrências vasculares.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant pt-2 block border-t border-outline-variant/30">Docente Permanente</span>
+</div>
+</div>
+<!-- Professor 2 -->
+<div class="group bg-surface-container-low rounded-2xl overflow-hidden shadow-sm hover:shadow-[0_12px_32px_rgba(116,56,199,0.16)] hover:-translate-y-1.5 border border-transparent hover:border-secondary/40 transition-all duration-300 flex flex-col scroll-reveal">
+<div class="h-64 overflow-hidden relative bg-primary">
+<img class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-alt="Professional portrait of male healthcare professor with subtle spectacles and modern blazer in advanced aesthetics research laboratory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSIJjS5TfosVP9YBxrZW5iuMgeep2C7pl56hLZgzDr1JFMVyymwwc4nAWVKmrExX74TOGfWxJZO6V1GavE8IhrN7J-2iVmms8DLsgCzQtQwbqjOmBxqiOC1LOlBseUdCoXwe6zXzSgqrhcdDGvsjSR6cAqmrsiObAfeg-YGqOiDg9vAJFIe8xZek8nhWgbO1I1_KMRKZEdmP2bf3OAs3lKbjKDTwJPJ3JMJxRSAvU0"/>
+<span class="absolute bottom-3 left-3 bg-primary/90 text-on-primary text-xs px-2.5 py-1 rounded font-semibold backdrop-blur-sm border border-secondary/30">Pós-Doutor em Farmacologia</span>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+<div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Dr. Rodrigo Mendonça</h4>
+<p class="font-body-sm text-body-sm text-secondary font-medium">Cosmetologia &amp; Nutracêuticos</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Autor de livros científicos sobre cosmetologia clínica aplicada e dermocosméticos de vanguarda.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant pt-2 block border-t border-outline-variant/30">Pesquisador e Consultor</span>
+</div>
+</div>
+<!-- Professor 3 -->
+<div class="group bg-surface-container-low rounded-2xl overflow-hidden shadow-sm hover:shadow-[0_12px_32px_rgba(116,56,199,0.16)] hover:-translate-y-1.5 border border-transparent hover:border-secondary/40 transition-all duration-300 flex flex-col scroll-reveal">
+<div class="h-64 overflow-hidden relative bg-primary">
+<img class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-alt="Portrait of charismatic female aesthetic professional smiling warmly in stylish clinical reception with gentle warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK8CQnDXV4R_Wp7d1cZe0P9Fn3aX8IkvwKydQKz9XeTbSZoChfUZN7Jpr4qIJLdN1669KnQhC-XjjMr_UopXK-z8m5J08UeMEX2YqGcRjAUMbEAtgjdhXe-TD6e8FjAD7gnyihbZsYIqrM9ZtGLXWXA8xE9BwRG-IxfKsWPAP7GKP1dBD7_8MUQpKxhq1gAk1wr4i8OOfPlU6ZBd_X015oK4Y-pTr7-6G936QrgA0a"/>
+<span class="absolute bottom-3 left-3 bg-primary/90 text-on-primary text-xs px-2.5 py-1 rounded font-semibold backdrop-blur-sm border border-secondary/30">Mestre em Laserterapia</span>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+<div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Dra. Beatriz Fontana</h4>
+<p class="font-body-sm text-body-sm text-secondary font-medium">Lasers, Endolaser &amp; Tecnologias</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Speaker internacional das principais marcas mundiais de ultrassom microfocado e fototerapia.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant pt-2 block border-t border-outline-variant/30">Speaker Oficial</span>
+</div>
+</div>
+<!-- Professor 4 -->
+<div class="group bg-surface-container-low rounded-2xl overflow-hidden shadow-sm hover:shadow-[0_12px_32px_rgba(116,56,199,0.16)] hover:-translate-y-1.5 border border-transparent hover:border-secondary/40 transition-all duration-300 flex flex-col scroll-reveal">
+<div class="h-64 overflow-hidden relative bg-primary">
+<img class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-alt="Corporate headshot of male healthcare executive and clinic entrepreneur in elegant dark suit against softly lit modern architectural background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGASp1J-GGL92mpRcGZpbQ5R8KwIHHyf9Wl22USUBWYS3c0xWT3p25sYdYT3_kOYoghEyQsAGvl2VH3QkZyg_x9eKlH-mYCUM33f6x5gcTMsx5Brr8wI5WUG00CVtGd7JInJlSqGKwdRBd6mI27E1noYOk4nVZDgN99l8GXwnwcbpLAr2lo0H2JPaFlZbyM62irqJgQa5-yqFo6eEknnSX0qOE3sqP2QSMzZFMKczc"/>
+<span class="absolute bottom-3 left-3 bg-primary/90 text-on-primary text-xs px-2.5 py-1 rounded font-semibold backdrop-blur-sm border border-secondary/30">MBA em Gestão em Saúde</span>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+<div>
+<h4 class="font-title-md text-title-md text-primary font-bold">Prof. Eduardo Sampaio</h4>
+<p class="font-body-sm text-body-sm text-secondary font-medium">Gestão, Vendas &amp; Estratégia</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Gestor de rede com mais de 20 clínicas de estética consolidadas e mentor de mais de 800 profissionais.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant pt-2 block border-t border-outline-variant/30">Mentor de Negócios</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       FAQ (PERGUNTAS FREQUENTES COM ACCORDION)
+       ========================================== -->
+<section class="w-full py-20 bg-surface-container-low" id="faq">
+<div class="max-w-4xl mx-auto px-6 lg:px-12 space-y-12">
+<div class="text-center space-y-4 scroll-reveal">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">Esclareça suas Dúvidas</span>
+<h2 class="font-headline-lg text-headline-md lg:text-headline-lg text-primary font-bold">
+          Perguntas Frequentes
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Confira as respostas sobre credenciamento pelo MEC, habilitação pelos conselhos e formato das aulas.
+        </p>
+</div>
+<!-- Acordeon Interativo -->
+<div class="space-y-4" id="faqAccordion">
+<!-- Item 1 -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-transparent hover:border-secondary/20 transition-all duration-200 scroll-reveal">
+<button class="faq-toggle w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none" onclick="toggleFaq(this)" type="button">
+<span class="font-title-md text-title-md text-primary font-bold">O curso é reconhecido pelo MEC?</span>
+<span class="material-symbols-outlined text-secondary text-2xl transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
+            Sim! O Centro Universitário Integrado possui Nota Máxima 5 no MEC (Conceito Institucional). A Pós-Graduação é um curso Lato Sensu oficial registrado e em total conformidade com a Resolução CNE/CES nº 1, garantindo validade jurídica e reconhecimento nacional para emissão do diploma de especialista.
+          </div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-transparent hover:border-secondary/20 transition-all duration-200 scroll-reveal">
+<button class="faq-toggle w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none" onclick="toggleFaq(this)" type="button">
+<span class="font-title-md text-title-md text-primary font-bold">O curso me habilita perante o meu conselho de classe?</span>
+<span class="material-symbols-outlined text-secondary text-2xl transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
+            Sim. O projeto pedagógico foi minuciosamente desenhado para preencher todas as exigências de carga horária prática e conteúdo programático requeridas pelas resoluções normativas dos conselhos de Biomedicina (CRBM), Farmácia (CRF), Enfermagem (COREN), Odontologia (CRO) e Fisioterapia (CREFITO).
+          </div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-transparent hover:border-secondary/20 transition-all duration-200 scroll-reveal">
+<button class="faq-toggle w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none" onclick="toggleFaq(this)" type="button">
+<span class="font-title-md text-title-md text-primary font-bold">Como funcionam os dias e horários das aulas práticas?</span>
+<span class="material-symbols-outlined text-secondary text-2xl transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
+            As aulas presenciais e a imersão clínica ocorrem em encontros mensais concentrados (sextas-feiras e sábados, com plantão de atendimento no domingo matutino conforme cronograma prévio). Esse formato foi concebido especificamente para permitir que profissionais de outras cidades conciliem sua agenda de trabalho e consultório sem prejuízo à rotina.
+          </div>
+</div>
+<!-- Item 4 -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-transparent hover:border-secondary/20 transition-all duration-200 scroll-reveal">
+<button class="faq-toggle w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none" onclick="toggleFaq(this)" type="button">
+<span class="font-title-md text-title-md text-primary font-bold">Os pacientes para as aulas práticas são fornecidos pela instituição?</span>
+<span class="material-symbols-outlined text-secondary text-2xl transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
+            Sim. O Centro Universitário Integrado conta com um serviço de triagem e ambulatório-escola dedicado que recruta e cadastra previamente pacientes modelos compatíveis com cada módulo (toxina, preenchimento, bioestimulador, fios de sustentação e lasers), garantindo que cada pós-graduando atenda uma quantidade volumosa de casos sob supervisão.
+          </div>
+</div>
+<!-- Item 5 -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-transparent hover:border-secondary/20 transition-all duration-200 scroll-reveal">
+<button class="faq-toggle w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none" onclick="toggleFaq(this)" type="button">
+<span class="font-title-md text-title-md text-primary font-bold">Quais são as formas de pagamento e opções de bolsa?</span>
+<span class="material-symbols-outlined text-secondary text-2xl transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
+            Disponibilizamos planos facilitados com parcelamento em até 24x sem juros no boleto bancário ou cartão de crédito recorrente (que não consome o limite total do cartão). Inscritos pelo formulário desta página têm acesso exclusivo à tabela promocional antecipada e bolsas por mérito acadêmico.
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       CTA FINAL DE ALTO IMPACTO
+       ========================================== -->
+<section class="w-full py-20 bg-primary text-on-primary relative overflow-hidden">
+<!-- Efeitos de iluminação tonal atmosférica -->
+<div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-secondary-container/25 blur-3xl pointer-events-none animate-orb-1"></div>
+<div class="absolute top-0 right-1/4 w-80 h-80 rounded-full bg-primary-container/40 blur-3xl pointer-events-none animate-orb-2"></div>
+<div class="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-secondary/20 blur-[100px] pointer-events-none animate-orb-1"></div>
+<div class="max-w-5xl mx-auto px-6 lg:px-12 text-center space-y-8 relative z-10 scroll-reveal">
+<div class="inline-flex items-center gap-2 bg-secondary-container/30 px-4 py-1.5 rounded-full shadow-inner border border-secondary/30">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-fixed font-bold">Últimas Vagas com Condição de Lote Promocional</span>
+</div>
+<h2 class="font-display-hero text-headline-lg lg:text-display-hero font-extrabold text-on-primary leading-tight">
+        Transforme sua carreira na área que mais cresce na saúde e beleza.
+      </h2>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim max-w-2xl mx-auto leading-relaxed">
+        Junte-se à nova geração de especialistas em procedimentos estéticos avançados. Garanta a chancela e-MEC Nota 5 no seu currículo e conquiste sua independência financeira.
+      </p>
+<div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+<!-- Botão Primário com Efeito Shimmer Scanline -->
+<a class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-secondary-container text-on-secondary-container hover:bg-secondary font-label-md text-label-md px-8 py-4 rounded-lg shadow-xl hover:shadow-[0_0_28px_rgba(141,84,226,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200" href="#leadCaptureForm">
+<span class="material-symbols-outlined text-xl">how_to_reg</span>
+<span>Inscrever-se Agora com Bolsa</span>
+</a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-primary-container/80 text-on-primary hover:bg-primary-container hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 px-8 py-4 rounded-lg font-label-md text-label-md transition-all shadow-md border border-secondary/30" href="https://wa.me/558000000100?text=Olá!%20Gostaria%20de%20falar%20com%20um%20consultor%20sobre%20a%20Pós-Graduação%20em%20Estética." rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-xl">chat</span>
+<span>Falar com Consultor no WhatsApp</span>
+</a>
+</div>
+<div class="pt-6 flex flex-wrap items-center justify-center gap-8 font-body-sm text-body-sm text-primary-fixed-dim">
+<span class="flex items-center gap-1.5 hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-base">verified</span>
+          Certificação MEC Nota 5
+        </span>
+<span class="flex items-center gap-1.5 hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-base">support_agent</span>
+          Atendimento Humanizado Imediato
+        </span>
+<span class="flex items-center gap-1.5 hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-base">lock</span>
+          Seus dados estão protegidos
+        </span>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Máscara dinâmica para telefone celular brasileiro
+  function maskPhone(input) {
+    let value = input.value.replace(/\D/g, '');
+    if (value.length > 11) value = value.slice(0, 11);
+    
+    if (value.length > 10) {
+      input.value = value.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+    } else if (value.length > 5) {
+      input.value = value.replace(/^(\d{2})(\d{4})(\d{0,4})$/, '($1) $2-$3');
+    } else if (value.length > 2) {
+      input.value = value.replace(/^(\d{2})(\d{0,5})$/, '($1) $2');
+    } else {
+      input.value = value;
+    }
+  }
+
+  // Microinteração do envio do formulário de captação
+  function handleLeadSubmit() {
+    const successMsg = document.getElementById('formSuccess');
+    if (successMsg) {
+      successMsg.classList.remove('hidden');
+      successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const submitBtn = document.querySelector('#leadCaptureForm button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-75');
+        submitBtn.innerHTML = '<span>Inscrição Confirmada!</span><span class="material-symbols-outlined text-lg">check</span>';
+      }
+    }
+  }
+
+  // Accordion FAQ suave
+  function toggleFaq(btn) {
+    const content = btn.nextElementSibling;
+    const icon = btn.querySelector('.material-symbols-outlined');
+    const isHidden = content.classList.contains('hidden');
+
+    // Fechar outros itens abertos para manter limpeza visual
+    document.querySelectorAll('.faq-content').forEach(item => {
+      item.classList.add('hidden');
+    });
+    document.querySelectorAll('.faq-toggle .material-symbols-outlined').forEach(ic => {
+      ic.style.transform = 'rotate(0deg)';
+    });
+
+    if (isHidden) {
+      content.classList.remove('hidden');
+      if (icon) icon.style.transform = 'rotate(180deg)';
+    }
+  }
+
+  // Scroll Reveal via IntersectionObserver
+  document.addEventListener('DOMContentLoaded', function () {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      document.querySelectorAll('.scroll-reveal').forEach((el) => {
+        observer.observe(el);
+      });
+    } else {
+      // Fallback para navegadores legados
+      document.querySelectorAll('.scroll-reveal').forEach((el) => {
+        el.classList.add('revealed');
+      });
+    }
+  });
+</script></main><footer class="w-full bg-primary text-on-primary pt-16 pb-12 shadow-inner"><div class="max-w-7xl mx-auto px-6 lg:px-12"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12"><div class="lg:col-span-2 space-y-4"><div class="flex items-center gap-3"><img alt="Integrado Pós-Graduação Logo" class="h-8 w-auto object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4cGvdoMb66qhrXrZ7pYc-LTsezjHoj387IHPyZTMrgO1lF8YZxW3ZL_5R2Ufjg2fpp-8_ku9UA_r6qArSqNm59ZKjPZZiEJb8QK5Z0ip4OE1mdll9x8uArLefVzrPrXA4vE2LsuNKqUFAZAEnhG3z_WEYCphxkFZr36vUr0Udqtg6INz-I0wRhm6LDrkMCmFmYudrklhVc8010bwZia6ZbO0Zg8bQt22Ssw2FOOjq"/><span class="font-headline-sm text-headline-sm text-on-primary font-bold">Integrado</span></div><p class="font-body-sm text-body-sm text-primary-fixed-dim max-w-sm leading-relaxed">Excelência acadêmica e rigor clínico para a sua especialização em Estética Avançada. Formação de vanguarda com reconhecimento e credenciamento com conceito máximo pelo MEC.</p><div class="inline-flex items-center gap-2.5 bg-tertiary py-2 px-3.5 rounded-full ring-1 ring-secondary/30"><span class="material-symbols-outlined text-secondary-fixed-dim text-lg">verified</span><span class="font-label-sm text-label-sm text-primary-fixed font-bold tracking-wide uppercase">Credenciamento e-MEC • Nota 5</span></div></div><div class="space-y-3"><span class="font-label-md text-label-md text-secondary-fixed uppercase font-bold tracking-wider block">Navegação</span><ul class="space-y-2 font-body-sm text-body-sm"><li class="py-1"><a class="text-primary-fixed-dim hover:text-on-primary transition-colors block" data-path="o-curso" href="#">O Curso</a></li><li class="py-1"><a class="text-primary-fixed-dim hover:text-on-primary transition-colors block" data-path="diferenciais" href="#">Diferenciais</a></li><li class="py-1"><a class="text-primary-fixed-dim hover:text-on-primary transition-colors block" data-path="matriz-curricular" href="#">Matriz Curricular</a></li><li class="py-1"><a class="text-primary-fixed-dim hover:text-on-primary transition-colors block" data-path="corpo-docente" href="#">Corpo Docente</a></li><li class="py-1"><a class="text-primary-fixed-dim hover:text-on-primary transition-colors block" data-path="faq" href="#">Perguntas Frequentes</a></li></ul></div><div class="space-y-3"><span class="font-label-md text-label-md text-secondary-fixed uppercase font-bold tracking-wider block">Atendimento</span><ul class="space-y-2 font-body-sm text-body-sm"><li class="flex items-center gap-2 text-primary-fixed-dim"><span class="material-symbols-outlined text-base text-secondary-fixed-dim">call</span><span>0800 000 0100</span></li><li class="flex items-center gap-2 text-primary-fixed-dim"><span class="material-symbols-outlined text-base text-secondary-fixed-dim">chat</span><span>WhatsApp Oficial</span></li><li class="flex items-center gap-2 text-primary-fixed-dim"><span class="material-symbols-outlined text-base text-secondary-fixed-dim">mail</span><span>pos@grupointegrado.br</span></li><li class="flex items-center gap-2 text-primary-fixed-dim"><span class="material-symbols-outlined text-base text-secondary-fixed-dim">schedule</span><span>Seg a Sex: 08h às 21h</span></li></ul></div><div class="space-y-3"><span class="font-label-md text-label-md text-secondary-fixed uppercase font-bold tracking-wider block">Institucional</span><ul class="space-y-2 font-body-sm text-body-sm"><li class="py-1"><a class="text-primary-fixed-dim hover:text-on-primary transition-colors block" data-path="termos-e-privacidade" href="#">Políticas de Privacidade</a></li><li class="py-1"><a class="text-primary-fixed-dim hover:text-on-primary transition-colors block" data-path="portal-do-aluno" href="#">Portal do Aluno</a></li><li class="py-1"><a class="text-primary-fixed-dim hover:text-on-primary transition-colors block" data-path="ouvidoria" href="#">Ouvidoria Institucional</a></li><li class="py-1"><a class="text-primary-fixed-dim hover:text-on-primary transition-colors block" data-path="consultar-mec" href="#">Consulta Cadastro e-MEC</a></li></ul></div></div><div class="pt-8 mt-4 flex flex-col md:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-primary-fixed-dim border-t border-secondary/20"><p>© 2024 Centro Universitário Integrado. Todos os direitos reservados. CNPJ: 79.900.222/0001-08</p><div class="flex items-center gap-4"><a aria-label="Rede Social Institucional" class="hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-lg">public</span></a><a aria-label="Canal de Comunicação" class="hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-lg">forum</span></a><a aria-label="Vídeos Institucionais" class="hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-lg">smart_display</span></a></div></div></div></footer></body></html>

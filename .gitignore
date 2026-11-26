@@ -1,0 +1,15 @@
+node_modules/
+dist/
+
+# Credenciais
+.env
+.env.*
+!.env.example
+
+# Dados dos leads
+data/
+*.ndjson
+
+# Logs e arquivos temporarios
+*.log
+package-lock.backup.json
